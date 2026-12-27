@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZAB 3D | المعركة تبدأ… والأسطورة تُصنع!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #090b10;
+            --bg-card: #121620;
+            --bg-card-hover: #1a2030;
+            --gold: #f59e0b;
+            --fire: #ef4444;
+            --gradient-fire: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(245, 158, 11, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 850px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.13) 0%, rgba(239, 68, 68, 0.06) 45%, transparent 72%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(9, 11, 16, 0.88);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .hero {
+            padding: 85px 8% 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.12rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .download-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.02rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-fire);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.28);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 35px rgba(245, 158, 11, 0.35);
+        }
+
+        .hero-visual {
+            flex: 0.9;
+            min-width: 280px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .game-card {
+            width: 100%;
+            max-width: 380px;
+            background: linear-gradient(160deg, #171c28 0%, #0d1018 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-fire);
+        }
+
+        .crown-icon {
+            font-size: 3.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .game-card h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+
+        .game-card p {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.4rem;
+        }
+
+        .stat-box span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .section {
+            padding: 75px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 span {
+            color: var(--gold);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-color);
+            transform: translateY(-4px);
+        }
+
+        .feature-item .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .feature-item h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .feature-item p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* قسم الأساطير مع الوصف */
+        .heroes-section {
+            background: rgba(18, 22, 32, 0.55);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .hero-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(245, 158, 11, 0.16);
+            border-radius: 18px;
+            padding: 22px;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hero-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.15);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(239, 68, 68, 0.22));
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .hero-card h4 {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .hero-role {
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .hero-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* نافذة تفاصيل اللاعب (Modal) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: #131826;
+            border: 1px solid var(--gold);
+            border-radius: 22px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .modal-box .avatar {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 14px;
+            font-size: 2rem;
+            border-radius: 20px;
+        }
+
+        .modal-box h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+        }
+
+        .modal-box .role-tag {
+            display: inline-block;
+            margin: 6px 0 16px;
+            padding: 4px 14px;
+            border-radius: 50px;
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--gold);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1a1f2e 0%, #10141f 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 55px 30px;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-box .download-actions {
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 8%;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+                padding: 50px 5%;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero-text p {
+                margin: 0 auto 28px;
+            }
+            .download-actions {
+                justify-content: center;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <a href="#" class="logo">👑 AZAB 3D</a>
+        <nav>
+            <a href="#about">الرئيسية</a>
+            <a href="#features">المميزات</a>
+            <a href="#heroes">الأساطير</a>
+            <a href="#download">التحميل</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <div class="status-badge">🚨 استعدوا للانطلاقة</div>
+            <h1>ليست مجرد لعبة… إنها <span>AZAB 3D</span></h1>
+            <p>
+                ساحة تحدٍّ ومغامرة قتالية ثلاثية الأبعاد، حيث تُصنع الأساطير ويُحسم الفوز بمهارتك وذكائك! تبدأ المغامرة من السماء، وتهبط إلى أرض المعركة لتخوض تجربة مليئة بالإثارة والمفاجآت.
+            </p>
+            <div class="download-actions">
+                <a href="#download" class="btn btn-primary">🔥 تحميل للأندرويد (APK)</a>
+                <a href="#heroes" class="btn btn-secondary">👑 تعرّف على الأساطير</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="game-card">
+                <span class="crown-icon">👑</span>
+                <h2>AZAB 3D</h2>
+                <p>المعركة تبدأ… والأسطورة تُصنع!</p>
+                <div class="quick-stats">
+                    <div class="stat-box"><strong>30</strong><span>لاعباً في الساحة</span></div>
+                    <div class="stat-box"><strong>10</strong><span>شخصيات أسطورية</span></div>
+                    <div class="stat-box"><strong>3D</strong><span>عالم مفتوح</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2>ماذا ينتظركم داخل <span>اللعبة؟</span></h2>
+            <p>تجربة قتالية متكاملة تجمع بين سرعة البديهة، دقة التصويب، وحماس البقاء</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item"><span class="icon">🪖</span><h3>عالم ثلاثي الأبعاد</h3><p>مناطق متنوعة وواسعة للاستكشاف والقتال بتفاصيل ثلاثية الأبعاد غامرة.</p></div>
+            <div class="feature-item"><span class="icon">👥</span><h3>مواجهات حتى 30 لاعباً</h3><p>ادخل ساحة تنافسية حماسية تضم حتى 30 لاعباً في معركة البقاء للأقوى.</p></div>
+            <div class="feature-item"><span class="icon">🎭</span><h3>10 شخصيات مميزة</h3><p>لكل شخصية هويتها ودورها الخاص وأسلوب لعبها الذي يناسب تكتيكك.</p></div>
+            <div class="feature-item"><span class="icon">🔫</span><h3>ترسانة أسلحة متنوعة</h3><p>مجموعة غنية من الأسلحة، لكل منها أسلوبها الخاص في القتال والمواجهة.</p></div>
+            <div class="feature-item"><span class="icon">🪂</span><h3>القفز بالمظلات</h3><p>تبدأ مغامرتك من السماء—اختر موقع هبوطك وانطلق نحو أرض المعركة.</p></div>
+            <div class="feature-item"><span class="icon">🏠</span><h3>مبانٍ ومواقع تكتيكية</h3><p>مبانٍ ومواقع مختلفة تمنحك فرصاً متعددة للمناورة والتخفي والمباغتة.</p></div>
+            <div class="feature-item"><span class="icon">⚔️</span><h3>سرعة البديهة والتصويب</h3><p>مواجهات وتحديات تتطلب دقة عالية واتخاذ قرارات سريعة لحسم الفوز.</p></div>
+            <div class="feature-item"><span class="icon">🔥</span><h3>منطقة عاصفة تضيق تدريجياً</h3><p>العاصفة تقترب باستمرار لتجعل المنافسة أكثر اشتعالاً وإثارة حتى النهاية.</p></div>
+        </div>
+    </section>
+
+    <!-- قسم الأساطير مع الوصف -->
+    <section class="section heroes-section" id="heroes">
+        <div class="section-header">
+            <h2>تعرّفوا على أساطير <span>AZAB</span></h2>
+            <p>اضغط على أي بطل لاستعراض دوره وأسلوبه في ساحة المعركة</p>
+        </div>
+        <div class="heroes-grid" id="heroesGrid"></div>
+    </section>
+
+    <!-- نافذة تفاصيل اللاعب -->
+    <div class="modal-backdrop" id="heroModal" onclick="closeModal(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModalDirect()">✕</button>
+            <div class="avatar" id="modalAvatar">⚔️</div>
+            <h3 id="modalName">الاسم</h3>
+            <span class="role-tag" id="modalRole">الدور</span>
+            <p id="modalDesc">الوصف</p>
+        </div>
+    </div>
+
+    <!-- قسم التحميل (للأندرويد فقط) -->
+    <section class="section" id="download">
+        <div class="cta-box">
+            <h2>كن أول من يدخل ساحة <span>AZAB 3D</span></h2>
+            <p>نعمل حالياً على تجهيز التجربة النهائية للأندرويد لنقدم لكم عالماً مليئاً بالحماس والتحدي. تابعونا وكونوا على الموعد مع الانطلاقة الرسمية!</p>
+            <div class="download-actions">
+                <!-- عدّل رابط الأندرويد هنا (استبدل YOUR_APK_LINK_HERE برابط ملف APK أو متجر Google Play واحذف onclick عند تفعيل التحميل) -->
+            <a href="AZAB-3D.apk" download class="btn btn-primary">
+    🤖 تحميل للأندرويد (APK) الآن
+</a>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2027 جميع الحقوق محفوظة لـ <strong>AZAB 3D</strong> | المعركة تبدأ… والأسطورة تُصنع! 👑</p>
+    </footer>
+
+    <script>
+        const heroes = [
+            { name: "أدهم", icon: "⚔️", role: "قائد الهجوم", desc: "يقتحم الخطوط الأمامية بجرأة وسرعة، مثالي لحسم المواجهات القريبة." },
+            { name: "عبدالله", icon: "🛡️", role: "درع الفريق", desc: "يتقن التمركز والدفاع داخل المباني ويصمد أمام أقسى الضغوط." },
+            { name: "الحسن", icon: "🎯", role: "قناص بعيد المدى", desc: "يراقب الساحة من المرتفعات ويصيب أهدافه بدقة قاتلة قبل أن يراها الخصم." },
+            { name: "عبدالرزاق", icon: "🔥", role: "مفجّر المعارك", desc: "يضغط على الخصوم في المناطق الضيقة ويقلب موازين الاشتباك." },
+            { name: "أحمد", icon: "⚡", role: "مناور سريع", desc: "يعتمد على الحركة السريعة وتغيير الزوايا لإرباك المنافسين." },
+            { name: "طارق", icon: "🦅", role: "كشاف السماء", desc: "يبرع في اختيار نقاط الهبوط الذكية وقراءة تحركات العاصفة." },
+            { name: "لؤي", icon: "👑", role: "مخطط النهايات", desc: "هادئ الأعصاب في الدوائر الأخيرة ويعرف متى يوجّه الضربة الحاسمة." },
+            { name: "أيمن", icon: "🗡️", role: "صياد المباغتة", desc: "ينتظر اللحظة المناسبة للانقضاض على الخصوم من زوايا غير متوقعة." },
+            { name: "أسامه", icon: "💎", role: "تكتيكي متكامل", desc: "يوازن بين الذكاء القتالي وإدارة الموارد ليحافظ على تفوقه طوال الجولة." },
+            { name: "طلال", icon: "🚀", role: "مقتحم المراكز", desc: "يندفع نحو النقاط الساخنة لجمع العتاد الأقوى وفرض السيطرة مبكراً." }
+        ];
+
+        const grid = document.getElementById("heroesGrid");
+        const modal = document.getElementById("heroModal");
+
+        heroes.forEach(hero => {
+            const card = document.createElement("div");
+            card.className = "hero-card";
+            card.innerHTML = `
+                <div class="hero-top">
+                    <div class="avatar">${hero.icon}</div>
+                    <div>
+                        <h4>${hero.name}</h4>
+                        <div class="hero-role">${hero.role}</div>
+                    </div>
+                </div>
+                <p class="hero-desc">${hero.desc}</p>
+            `;
+            card.onclick = () => openModal(hero);
+            grid.appendChild(card);
+        });
+
+        function openModal(hero) {
+            document.getElementById("modalAvatar").textContent = hero.icon;
+            document.getElementById("modalName").textContent = hero.name;
+            document.getElementById("modalRole").textContent = hero.role;
+            document.getElementById("modalDesc").textContent = hero.desc;
+            modal.classList.add("active");
+        }
+
+        function closeModalDirect() {
+            modal.classList.remove("active");
+        }
+
+        function closeModal(event) {
+            if (event.target === modal) {
+                closeModalDirect();
+            }
+        }
+    </script>
+</body>
+</html>
